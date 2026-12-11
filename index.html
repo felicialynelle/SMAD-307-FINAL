@@ -1,0 +1,749 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A baking companion for home bakers">
+    <meta name="author" content="Felicia Badalamenti">
+    <title>Whisk | Baking Companion</title>
+
+    <!-- Bootstrap v5.3.8 -->
+    <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- END LOADING BOOTSTRAP CSS -->
+
+    <!-- Custom styles - add your own CSS to this stylesheet -->
+    <link href="style.css" rel="stylesheet">
+
+    <!-- AI Use Disclosure:
+
+Tool: ChatGPT Plus 
+
+Purpose: Used AI to assist with generating, organizing, and 
+debugging HTML and CSS, implementing Bootstrap components, 
+and generating sample recipe content. Throughout the design 
+process, I described how I wanted specific elements to look, 
+where I wanted them positioned, and how I wanted users to 
+interact with them. AI then generated code based on my 
+instructions, which I reviewed and refined as needed.
+
+Human Role: Developed the app concept, identified the target 
+audience, selected the features, established the retro bakery 
+aesthetic, chose the color palette and imagery, and directed 
+the overall layout and user experience. I provided feedback 
+throughout the process and modified or rejected AI suggestions 
+that did not align with my vision.
+
+-->
+
+</head>
+
+  <body>
+
+    <header class="text-center py-4">
+      <h1>whisk.</h1>
+      <p class="mb-3">Your baking companion.</p>
+
+      <!-- Recipe search bar -->
+      <div class="container recipe-search">
+        <input type="search"
+               class="form-control"
+               id="recipe-search"
+               aria-label="Search recipes"
+               placeholder="What are you craving?">
+      </div>
+    </header>
+
+    <main class="container py-4">
+
+      <!-- Bootstrap tabs switch between the four app screens -->
+      <nav aria-label="Baking tools">
+        <div class="nav nav-pills nav-fill mb-4" id="app-tabs" role="tablist">
+          <button class="nav-link active" id="discover-tab" data-bs-toggle="pill" data-bs-target="#discover" type="button" role="tab" aria-controls="discover" aria-selected="true">Discover</button>
+          <button class="nav-link" id="saved-tab" data-bs-toggle="pill" data-bs-target="#saved" type="button" role="tab" aria-controls="saved" aria-selected="false">Saved</button>
+          <button class="nav-link" id="swaps-tab" data-bs-toggle="pill" data-bs-target="#swaps" type="button" role="tab" aria-controls="swaps" aria-selected="false">Swaps</button>
+          <button class="nav-link" id="timer-tab" data-bs-toggle="pill" data-bs-target="#timer" type="button" role="tab" aria-controls="timer" aria-selected="false">Timer</button>
+        </div>
+      </nav>
+
+      <div class="tab-content">
+
+        <!-- Discover screen -->
+        <section class="tab-pane show active" id="discover" role="tabpanel" aria-labelledby="discover-tab" tabindex="0">
+
+          <h2>What are we baking today?</h2>
+          <p>Find your next favorite recipe.</p>
+
+          <!-- Recipe category filters -->
+          <div class="recipe-filters mb-4">
+            <button class="btn active" type="button">All</button>
+            <button class="btn" type="button">Cookies</button>
+            <button class="btn" type="button">Brownies</button>
+            <button class="btn" type="button">Cupcakes</button>
+            <button class="btn" type="button">Cakes</button>
+            <button class="btn" type="button">Breads</button>
+            <button class="btn" type="button">Pies &amp; Tarts</button>
+          </div>
+
+          <!-- Recipe cards -->
+          <div class="row g-3">
+
+            <!-- Apple Pie -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/apple%20pie.webp" class="card-img-top" alt="Apple pie">
+                <div class="card-body">
+                  <h3 class="h5">Apple Pie</h3>
+                  <p class="card-text">90 minutes · Intermediate</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#applePieModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+            <!-- Chocolate Cake -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/chocolate%20cake.jpg" class="card-img-top" alt="Chocolate cake">
+                <div class="card-body">
+                  <h3 class="h5">Chocolate Cake</h3>
+                  <p class="card-text">60 minutes · Beginner</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#chocolateCakeModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+            <!-- Strawberry Tarts -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/strawb%20tarts.webp" class="card-img-top" alt="Strawberry tarts">
+                <div class="card-body">
+                  <h3 class="h5">Strawberry Tarts</h3>
+                  <p class="card-text">45 minutes · Intermediate</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#strawberryTartsModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+            <!-- Chocolate Chip Cookies -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/cookies.jpg" class="card-img-top" alt="Chocolate chip cookies">
+                <div class="card-body">
+                  <h3 class="h5">Chocolate Chip Cookies</h3>
+                  <p class="card-text">30 minutes · Beginner</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#cookiesModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+            <!-- Fudgy Brownies -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/brownies.jpg" class="card-img-top" alt="Fudgy brownies">
+                <div class="card-body">
+                  <h3 class="h5">Fudgy Brownies</h3>
+                  <p class="card-text">45 minutes · Beginner</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#browniesModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+            <!-- Red Velvet Cupcakes -->
+            <div class="col-12 col-md-4">
+              <article class="card h-100">
+                <img src="images/cupcakes.jpg.webp" class="card-img-top" alt="Red velvet cupcakes">
+                <div class="card-body">
+                  <h3 class="h5">Red Velvet Cupcakes</h3>
+                  <p class="card-text">45 minutes · Beginner</p>
+<button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#cupcakesModal">
+  View Recipe
+</button>                </div>
+              </article>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Saved recipes screen -->
+        <section class="tab-pane" id="saved" role="tabpanel" aria-labelledby="saved-tab" tabindex="0">
+          <h2>Your Saved Recipes</h2>
+          <p>All your favorites in one place.</p>
+
+          <!-- Empty saved recipes -->
+          <div class="saved-empty text-center py-5">
+            <div class="heart-icon" aria-hidden="true">♡</div>
+            <h3>Nothing saved yet!</h3>
+          </div>
+
+          <!-- Saved recipe cards -->
+          <div class="row" id="saved-recipes"></div>
+        </section>
+
+        <!-- Substitutions screen -->
+        
+<!-- Substitutions screen -->
+<section class="tab-pane" id="swaps" role="tabpanel" aria-labelledby="swaps-tab" tabindex="0">
+
+  <h2>Ingredient Swaps</h2>
+  <p>Missing an ingredient? We've got you covered!</p>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <h3 class="h5 mb-0">Common Baking Substitutions</h3>
+  <button class="btn recipe-btn" type="button"
+        data-bs-toggle="modal"
+        data-bs-target="#substitutionModal">
+  + Add Substitution
+</button>
+</div>
+  <div class="row g-3">
+
+    <!-- Buttermilk -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Buttermilk</h3>
+        <p class="swap-amount">1 cup</p>
+        <p>Use 1 tablespoon of lemon juice or vinegar and enough milk to make 1 cup. Let sit for 5–10 minutes.</p>
+      </article>
+    </div>
+
+    <!-- Eggs -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Eggs</h3>
+        <p class="swap-amount">1 egg</p>
+        <p>Use 1/4 cup of unsweetened applesauce in cakes or muffins.</p>
+      </article>
+    </div>
+
+    <!-- Brown Sugar -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Light Brown Sugar</h3>
+        <p class="swap-amount">1 cup</p>
+        <p>Mix 1 cup of granulated sugar with 1 tablespoon of molasses.</p>
+      </article>
+    </div>
+
+    <!-- Baking Powder -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Baking Powder</h3>
+        <p class="swap-amount">1 teaspoon</p>
+        <p>Mix 1/4 teaspoon of baking soda with 1/2 teaspoon of cream of tartar.</p>
+      </article>
+    </div>
+
+    <!-- Heavy Cream -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Heavy Cream</h3>
+        <p class="swap-amount">1 cup</p>
+        <p>Combine 3/4 cup of whole milk with 1/4 cup of melted butter. Not suitable for whipping.</p>
+      </article>
+    </div>
+
+    <!-- Sour Cream -->
+    <div class="col-12 col-md-6">
+      <article class="card card-body h-100 swap-card">
+        <h3 class="h5">Sour Cream</h3>
+        <p class="swap-amount">1 cup</p>
+        <p>Use 1 cup of plain, full-fat Greek yogurt.</p>
+      </article>
+    </div>
+
+  </div>
+
+  <p class="small mt-4">*Substitutions may slightly change the texture or flavor of your recipe*</p>
+
+</section>
+
+       
+<!-- Timer screen -->
+<section class="tab-pane" id="timer" role="tabpanel" aria-labelledby="timer-tab" tabindex="0">
+
+  <h2>Baking Timer</h2>
+  <p>Because good things take time.</p>
+
+  <div class="timer-card text-center">
+
+    <!-- Vintage timer face -->
+    <div class="timer-face">
+
+      <div class="timer-markings" aria-hidden="true">
+        <span class="mark mark-60">60</span>
+        <span class="mark mark-5">5</span>
+        <span class="mark mark-10">10</span>
+        <span class="mark mark-15">15</span>
+        <span class="mark mark-20">20</span>
+        <span class="mark mark-25">25</span>
+        <span class="mark mark-30">30</span>
+        <span class="mark mark-35">35</span>
+        <span class="mark mark-40">40</span>
+        <span class="mark mark-45">45</span>
+        <span class="mark mark-50">50</span>
+        <span class="mark mark-55">55</span>
+      </div>
+
+      <div id="timer-display">00:00</div>
+
+    </div>
+
+    <!-- Timer inputs -->
+    <div class="d-flex justify-content-center gap-3 my-4">
+
+      <div class="timer-input">
+        <label for="minutes">Minutes</label>
+        <input type="number" class="form-control text-center"
+               id="minutes" min="0" max="99" value="0">
+      </div>
+
+      <div class="timer-input">
+        <label for="seconds">Seconds</label>
+        <input type="number" class="form-control text-center"
+               id="seconds" min="0" max="59" value="0">
+      </div>
+
+    </div>
+
+    <!-- Timer controls -->
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+      <button class="btn recipe-btn" id="start-timer" type="button">Start</button>
+      <button class="btn pause-btn" id="pause-timer" type="button">Pause</button>
+      <button class="btn reset-btn" id="reset-timer" type="button">Reset</button>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Quick timer presets -->
+    <h3 class="h5">Quick Timers</h3>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2 mt-3">
+      <button class="btn preset-btn" type="button" data-minutes="5">10 min</button>
+      <button class="btn preset-btn" type="button" data-minutes="10">20 min</button>
+      <button class="btn preset-btn" type="button" data-minutes="15">30 min</button>
+      <button class="btn preset-btn" type="button" data-minutes="30">60 min</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+</div>
+</main>
+
+
+
+<!-- Recipe pop-ups: -->
+
+
+<!-- Apple Pie recipe -->
+<div class="modal fade" id="applePieModal" tabindex="-1"
+     role="dialog" aria-labelledby="applePieTitle" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="applePieTitle">Apple Pie</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+<img src="images/apple%20pie.webp"
+     class="recipe-modal-image mb-3"
+     alt="Homemade apple pie">
+
+        <p>90 minutes · Intermediate</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>2 pie crusts</li>
+          <li>6 cups peeled and sliced apples</li>
+          <li>3/4 cup granulated sugar</li>
+          <li>2 tablespoons all-purpose flour</li>
+          <li>1 teaspoon cinnamon</li>
+          <li>1/4 teaspoon nutmeg</li>
+          <li>1 tablespoon lemon juice</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 425°F.</li>
+          <li>Place one pie crust into a 9-inch pie dish.</li>
+          <li>Mix the apples, sugar, flour, spices, and lemon juice.</li>
+          <li>Pour the apple mixture into the crust.</li>
+          <li>Cover with the second crust, seal the edges, and cut small vents.</li>
+          <li>Bake for 40–50 minutes, until golden and bubbling.</li>
+          <li>Allow to cool before serving.</li>
+        </ol>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Chocolate Cake recipe modal -->
+<div class="modal fade" id="chocolateCakeModal" tabindex="-1"
+     role="dialog" aria-labelledby="chocolateCakeTitle" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="chocolateCakeTitle">Chocolate Cake</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+  <img src="images/chocolate%20cake.jpg"
+     class="recipe-modal-image mb-3" alt="Chocolate cake">
+
+        <p>60 minutes · Beginner</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>1 3/4 cups all-purpose flour</li>
+          <li>2 cups granulated sugar</li>
+          <li>3/4 cup unsweetened cocoa powder</li>
+          <li>1 1/2 teaspoons baking powder</li>
+          <li>1 1/2 teaspoons baking soda</li>
+          <li>1 teaspoon salt</li>
+          <li>2 eggs</li>
+          <li>1 cup milk</li>
+          <li>1/2 cup vegetable oil</li>
+          <li>2 teaspoons vanilla extract</li>
+          <li>1 cup hot water</li>
+          <li>Chocolate frosting</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 350°F.</li>
+          <li>Grease and flour two 9-inch round cake pans.</li>
+          <li>Combine the dry ingredients in a large bowl.</li>
+          <li>Add eggs, milk, oil, and vanilla. Mix until smooth.</li>
+          <li>Carefully stir in the hot water.</li>
+          <li>Divide the batter between the pans.</li>
+          <li>Bake for 30–35 minutes.</li>
+          <li>Allow to cool completely before frosting.</li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Strawberry Tarts recipe modal -->
+<div class="modal fade" id="strawberryTartsModal" tabindex="-1"
+     role="dialog" aria-labelledby="strawberryTartsTitle" aria-hidden="true">
+
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="strawberryTartsTitle">Strawberry Tarts</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+     <img src="images/strawb%20tarts.webp"
+     class="recipe-modal-image mb-3" alt="Strawberry tarts">
+
+        <p>45 minutes · Intermediate</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>1 sheet thawed puff pastry</li>
+          <li>1 cup chopped strawberries</li>
+          <li>2 tablespoons granulated sugar</li>
+          <li>1 tablespoon cornstarch</li>
+          <li>1 teaspoon lemon juice</li>
+          <li>1 egg</li>
+          <li>1/2 cup powdered sugar</li>
+          <li>1–2 tablespoons milk</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 400°F.</li>
+          <li>Mix strawberries, sugar, cornstarch, and lemon juice.</li>
+          <li>Cut the puff pastry into eight equal rectangles.</li>
+          <li>Place the strawberry filling on four rectangles.</li>
+          <li>Cover with the remaining pastry and seal the edges.</li>
+          <li>Cut small vents and brush with beaten egg.</li>
+          <li>Bake for 18–22 minutes until golden.</li>
+          <li>Mix powdered sugar and milk, then drizzle over cooled tarts.</li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Chocolate Chip Cookies recipe modal -->
+<div class="modal fade" id="cookiesModal" tabindex="-1"
+     role="dialog" aria-labelledby="cookiesTitle" aria-hidden="true">
+
+       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="cookiesTitle">Chocolate Chip Cookies</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <img src="images/cookies.jpg"
+             class="recipe-modal-image mb-3" alt="Chocolate chip cookies">
+
+        <p>30 minutes · Beginner</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>1/2 cup softened butter</li>
+          <li>1/2 cup brown sugar</li>
+          <li>1/4 cup granulated sugar</li>
+          <li>1 egg</li>
+          <li>1 teaspoon vanilla extract</li>
+          <li>1 1/4 cups all-purpose flour</li>
+          <li>1/2 teaspoon baking soda</li>
+          <li>1/4 teaspoon salt</li>
+          <li>3/4 cup chocolate chips</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 350°F.</li>
+          <li>Cream together the butter and sugars.</li>
+          <li>Mix in the egg and vanilla.</li>
+          <li>Gradually add flour, baking soda, and salt.</li>
+          <li>Fold in the chocolate chips.</li>
+          <li>Scoop dough onto a lined baking sheet.</li>
+          <li>Bake for 10–12 minutes until the edges are golden.</li>
+          <li>Allow to cool before serving.</li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Fudgy Brownies recipe modal -->
+<div class="modal fade" id="browniesModal" tabindex="-1"
+     role="dialog" aria-labelledby="browniesTitle" aria-hidden="true">
+
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="browniesTitle">Fudgy Brownies</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <img src="images/brownies.jpg"
+             class="recipe-modal-image mb-3" alt="Fudgy brownies">
+
+        <p>45 minutes · Beginner</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>1/2 cup melted butter</li>
+          <li>1 cup granulated sugar</li>
+          <li>2 eggs</li>
+          <li>1 teaspoon vanilla extract</li>
+          <li>1/3 cup unsweetened cocoa powder</li>
+          <li>1/2 cup all-purpose flour</li>
+          <li>1/4 teaspoon salt</li>
+          <li>1/2 cup chocolate chips</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 350°F.</li>
+          <li>Line an 8-inch square baking pan with parchment paper.</li>
+          <li>Mix melted butter and sugar.</li>
+          <li>Whisk in eggs and vanilla.</li>
+          <li>Stir in cocoa powder, flour, and salt.</li>
+          <li>Fold in chocolate chips.</li>
+          <li>Pour the batter into the prepared pan.</li>
+          <li>Bake for 20–25 minutes, until the center is set.</li>
+          <li>Allow to cool before slicing.</li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Red Velvet Cupcakes recipe modal -->
+<div class="modal fade" id="cupcakesModal" tabindex="-1"
+     role="dialog" aria-labelledby="cupcakesTitle" aria-hidden="true">
+
+     
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="cupcakesTitle">Red Velvet Cupcakes</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <img src="images/cupcakes.jpg.webp"
+             class="recipe-modal-image mb-3" alt="Red velvet cupcakes">
+
+        <p>45 minutes · Beginner</p>
+
+        <h3 class="h5">Ingredients</h3>
+        <ul>
+          <li>1 1/4 cups all-purpose flour</li>
+          <li>3/4 cup granulated sugar</li>
+          <li>1 tablespoon cocoa powder</li>
+          <li>1/2 teaspoon baking soda</li>
+          <li>1/4 teaspoon salt</li>
+          <li>1/2 cup vegetable oil</li>
+          <li>1/2 cup buttermilk</li>
+          <li>1 egg</li>
+          <li>1 teaspoon vanilla extract</li>
+          <li>1 teaspoon white vinegar</li>
+          <li>Red food coloring</li>
+          <li>Cream cheese frosting</li>
+        </ul>
+
+        <h3 class="h5">Instructions</h3>
+        <ol>
+          <li>Preheat the oven to 350°F.</li>
+          <li>Line a muffin tin with cupcake liners.</li>
+          <li>Combine flour, sugar, cocoa powder, baking soda, and salt.</li>
+          <li>In a separate bowl, mix the oil, buttermilk, egg, vanilla, vinegar, and food coloring.</li>
+          <li>Combine the wet and dry ingredients until smooth.</li>
+          <li>Fill cupcake liners about two-thirds full.</li>
+          <li>Bake for 18–22 minutes.</li>
+          <li>Allow to cool completely before adding cream cheese frosting.</li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Close Recipe</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Add Substitution modal -->
+<div class="modal fade" id="substitutionModal" tabindex="-1"
+     role="dialog" aria-labelledby="substitutionTitle" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="modal-title h4" id="substitutionTitle">
+          Add a Substitution
+        </h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <p>Have a baking swap of your own? Add it here!</p>
+
+        <div class="mb-3">
+          <label for="ingredient" class="form-label">Ingredient</label>
+          <input type="text" class="form-control"
+                 id="ingredient" placeholder="e.g. Butter">
+        </div>
+
+        <div class="mb-3">
+          <label for="amount" class="form-label">Amount</label>
+          <input type="text" class="form-control"
+                 id="amount" placeholder="e.g. 1 cup">
+        </div>
+
+        <div class="mb-3">
+          <label for="substitution" class="form-label">Substitution</label>
+          <textarea class="form-control" id="substitution"
+                    rows="3"
+                    placeholder="e.g. Use 1 cup of coconut oil."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" type="button"
+                data-bs-dismiss="modal">Cancel</button>
+
+        <button class="btn recipe-btn" type="button"
+                data-bs-dismiss="modal">Add Substitution</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+    <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- END LOADING BOOTSTRAP JAVASCRIPT -->
+
+  </body>
+</html>
+
